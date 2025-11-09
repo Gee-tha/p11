@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book Store</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://static.vecteezy.com/system/resources/previews/027/736/486/large_2x/asian-book-shop-anime-visual-novel-game-generate-ai-photo.jpg') no-repeat center/cover;
+    color: white;
+    text-align: center;
+  }
+  nav {
+    margin: 15px 0;
+  }
+  nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  nav a.active {
+    text-decoration: underline;
+  }
+  marquee {
+    color: white;
+    font-weight: bold;
+    margin: 10px 0;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px;
+  }
+  .box, .types {
+    background: rgba(255, 255, 255, 0.85);
+    color: black;
+    border-radius: 10px;
+    width: 320px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: left;
+  }
+  input, button {
+    width: 90%;
+    margin: 10px 0;
+    padding: 8px;
+    font-size: 1rem;
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a id="nav-home" class="active">Register</a>
+  <a id="nav-types">Book Types</a>
+</nav>
+
+<marquee id="marquee-msg">Register your account with mail ID, name, and strong password.</marquee>
+
+<div id="register-section" class="box">
+  <form>
+    <input type="email" placeholder="Mail ID" required /><br />
+    <input type="text" placeholder="Name" required /><br />
+    <input type="password" placeholder="Password" required /><br />
+    <input type="password" placeholder="Retype Password" required /><br />
+    <button type="submit">Sign In</button>
+  </form>
+</div>
+
+<div id="types-section" class="types hidden">
+  <h1>Types of Books</h1>
+  <dl>
+    <dt>Fiction</dt>
+    <dd>Imaginative storytelling and narratives.</dd>
+    <dt>Non-Fiction</dt>
+    <dd>Informative content based on real events and facts.</dd>
+    <dt>Science</dt>
+    <dd>Books covering scientific topics and discoveries.</dd>
+    <dt>Biographies</dt>
+    <dd>Life stories of famous personalities.</dd>
+    <dt>Children's Books</dt>
+    <dd>Colorful and fun stories for kids.</dd>
+    <dt>Comics</dt>
+    <dd>Illustrated stories and graphic novels.</dd>
+  </dl>
+</div>
+
+<script>
+  const navRegister = document.getElementById('nav-home');
+  const navTypes = document.getElementById('nav-types');
+  const registerSection = document.getElementById('register-section');
+  const typesSection = document.getElementById('types-section');
+  const marquee = document.getElementById('marquee-msg');
+
+  navRegister.addEventListener('click', () => {
+    navRegister.classList.add('active');
+    navTypes.classList.remove('active');
+    registerSection.classList.remove('hidden');
+    typesSection.classList.add('hidden');
+    marquee.textContent = 'Register your account with mail ID, name, and strong password.';
+    marquee.style.color = 'white';
+    marquee.style.background = 'rgba(0, 0, 0, 0.5)';
+  });
+
+  navTypes.addEventListener('click', () => {
+    navTypes.classList.add('active');
+    navRegister.classList.remove('active');
+    typesSection.classList.remove('hidden');
+    registerSection.classList.add('hidden');
+    marquee.textContent = 'Explore and enjoy the fantasy world of reading. For any feedback and query, contact leo store.com or mail us leo23@gmail.com';
+    marquee.style.color = 'yellow';
+    marquee.style.background = 'rgba(0, 0, 0, 0.5)';
+  });
+</script>
+
+</body>
+</html>
